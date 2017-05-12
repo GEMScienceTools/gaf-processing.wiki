@@ -12,7 +12,7 @@ The `assemble_catalogs.py` script does a few things:
 ## Adding new datasets
 
 It's reasonably straightforward to add a new dataset to the master dataset. The steps are:
-1. Add an entry to the `catalog_process_config.ini` file, with the format
+1. Add the `catalog name` to the list of catalogs to be processed in the `catalog_process_config.ini` file, and add an entry to the `catalog_process_config.ini` file, with the format
 ```ini
 [catalog_name]
 gis_file = /path/to/file
@@ -20,6 +20,7 @@ header_match_key = (name in JSON file)
 catalog_name = (regional catalog name for attribution in final catalog)
 extra_processing = (name of function to process dataset, optional)
 ```
+
 2. Add an entry into the `regional_catalog_header_matching.json` file. This
 is simply a set of pairs of attributes (column names), with the `master_df` columns on the
 left (as keys) and the regional dataset column names on the right (as values).
@@ -50,6 +51,7 @@ See [*make column description*] for more information on the definition and forma
         "notes": "(notes col)"
 }
 ```
+
 3. Write a set of python functions to process the data into the appropriate format for merging with the catalog. This is the most time-consuming part. There should be a master function called something like `process_{catalog_name}` which takes a GeoPandas DataFrame as the only argument, and calls additional functions for each particular processing step. All of these functions should be written in as a single `.py` file and saved in the [`utils`](https://github.com/GEMScienceTools/gaf-processing/tree/master/scripts/utils), and the master `process_{catalog_name}` function should be imported into the [`catalog_conversions`](https://github.com/GEMScienceTools/gaf-processing/blob/master/scripts/utils/catalog_conversions.py) module that does all of the processing, like `from .e_africa import process_e_africa`. The `process_{catalog_name}` function is to be listed as `extra_processing = process_{catalog_name}` in the `catalog_process_config.ini` file for that entry.
 
 ### Processing the regional column attributes
