@@ -13,7 +13,7 @@ The `assemble_catalogs.py` script does a few things:
 
 It's reasonably straightforward to add a new dataset to the master dataset. The steps are:
 1. Add an entry to the `catalog_process_config.ini` file, with the format
-```python
+```ini
 [catalog_name]
 gis_file = /path/to/file
 header_match_key = (name in JSON file)
