@@ -20,7 +20,40 @@ header_match_key = (name in JSON file)
 catalog_name = (regional catalog name for attribution in final catalog)
 extra_processing = (name of function to process dataset, optional)
 ```
-2. Add an entry into the `regional_catalog_header_matching.json` file:
+2. Add an entry into the `regional_catalog_header_matching.json` file. This
+is simply a set of pairs of attributes (column names), with the `master_df` columns on the
+left (as keys) and the regional dataset column names on the right (as values).
+The possibilities are given below. If the regional dataset doesn't have all of the
+attributes, omit them from the entry. Everything but `geometry` (which is required
+for any GIS line) is optional.
+
+```json
+    "catalog_name": {
+        "geometry": "(geometry col)",
+        "accuracy": "(accuracy col)",
+        "average_dip": "(average dip col)",
+        "activity_confidence": "(is active col)",
+        "name": "(name col)",
+        "dip_dir": "(dip direction col)",
+        "downthrown_side_dir": "(downthrown side col)",
+        "last_movement": "(year of last slip col)",
+        "net_slip_rate": "(net slip rate col)",
+        "strike_slip_rate": "(strike slip rate col)",
+        "vert_slip_rate": "(vertical slip rate col)",
+        "fz_name": "(fault zone col)",
+        "slip_type": "(kinematic slip type col)",
+        "average_rake": "(average rake col)",
+        "reference": "(reference col)",
+        "exposure_quality": "(exposure quality col)",
+        "epistemic_quality": "(epistemic quality col)",
+        "shortening_rate": "(shortening rate col)",
+        "notes": "(notes col)"
+}
+```
+The entries don't have to be in this order. See [*make column description*] for more information on the definition and format of each column.
+3. Write a set of python functions to process the data into the appropriate format for merging with the catalog. This is the most time-consuming part.
+
+### Processing the regional column attributes
 
 
 ## Running the script
