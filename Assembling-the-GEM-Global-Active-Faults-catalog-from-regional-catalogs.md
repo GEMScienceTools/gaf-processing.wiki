@@ -18,8 +18,9 @@ It's reasonably straightforward to add a new dataset to the master dataset. The 
 gis_file = /path/to/file
 header_match_key = (name in JSON file)
 catalog_name = (regional catalog name for attribution in final catalog)
-extra_processing = (name of function to process dataset)
+extra_processing = (name of function to process dataset, optional)
 ```
+2. Add an entry into the `regional_catalog_header_matching.json` file:
 
 
 ## Running the script
